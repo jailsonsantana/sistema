@@ -28,3 +28,22 @@ CREATE TABLE documentos (
     pasta_id INT,
     FOREIGN KEY (pasta_id) REFERENCES pastas(id) ON DELETE CASCADE
 );
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
+);
+
+INSERT INTO usuarios (nome, email, senha)
+VALUES ('Jailson', 'contatojailsonsantana@gmail.com', '123ate10');
+
+-- Renomear coluna email para cpf (se existir)
+ALTER TABLE usuarios CHANGE COLUMN email cpf VARCHAR(20);
+
+-- Tornar cpf único (se quiser)
+ALTER TABLE usuarios ADD UNIQUE (cpf);
+
+INSERT INTO usuarios (nome, cpf, senha)
+VALUES ('Jailson', '05274758150', '123ate10');
