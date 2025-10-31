@@ -1,8 +1,8 @@
 <?php
 $host = "localhost";
-$user = "root"; // coloque seu usuário MySQL
-$pass = "";     // coloque sua senha MySQL
-$db   = "organizacao_docs"; // nome do banco já criado
+$user = "root";
+$pass = "";
+$db   = "organizacao_docs"; // Coloque o nome correto do seu banco
 
 $conn = new mysqli($host, $user, $pass, $db);
 
